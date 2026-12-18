@@ -6,6 +6,16 @@ A self-hosted, single-owner edition for people who want to run the software them
 
 ![Commitment review with four synthetic records](website/desktop.png)
 
+## How it works without AI
+
+The detector checks each line for promise wording and an ISO deadline. Calendar comparisons assign due states. You decide whether an obligation was fulfilled. Implicit promises and vague dates can be missed.
+
+## Check your installation and choose email options
+
+Mail starts in local preview. No model, account, public endpoint or mail token is needed for the demo. Postmark can deliver alerts. Intake remains pasted text or a trusted folder of .txt files.
+
+[Acceptance test](ACCEPTANCE-TEST.md) · [Postmark setup](POSTMARK-SETUP.md) · [Mail setup prompt](AI-POSTMARK-ENABLEMENT-PROMPT.md)
+
 ## Choose how AI is used
 
 - **Default · no model.** Detect dated commitments in text, inspect source evidence and track approaching or overdue work. Leave `OLLAMA_MODEL` unset. No cloud AI account or key is needed.

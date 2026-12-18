@@ -28,3 +28,9 @@ Ollama is optional. Use locally installed weights whose licence and data handlin
 Import UTF-8 text or watch a folder of .txt notes. Each line needs one YYYY-MM-DD deadline and a phrase such as “will”, “must” or “agreed to”. The detector stores an exact source line, filename and line number. It does not infer task completion. Review the source before acting. Resolved commitments stay closed until reopened. The same quote is suppressed across sources. A revised line creates a new record. Resolve obsolete entries yourself.
 
 The default warning window includes today through three days ahead. Set WARN_DAYS to an integer such as 7 before launch. A state change can queue a near-due or overdue alert once per record and state. The optional local model can corroborate a source line but cannot invent a deadline. This independent English rule set can miss promises and mistake reported speech for commitments. No managed mailbox connection, semantic index, portfolio scoring or commercial detector pack is included.
+
+## Guided setup
+
+Mail starts in local preview. No model, account, public endpoint or mail token is needed for the demo. Postmark can deliver alerts. Intake remains pasted text or a trusted folder of .txt files.
+
+[Acceptance test](ACCEPTANCE-TEST.md) · [Postmark setup](POSTMARK-SETUP.md) · [Mail setup prompt](AI-POSTMARK-ENABLEMENT-PROMPT.md)
