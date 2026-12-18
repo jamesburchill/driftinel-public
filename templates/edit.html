@@ -1,1 +1,11 @@
-<small>{{details.file}} · Line {{details.line}} · Due {{item.due}}</small><blockquote>{{item.body}}</blockquote>{% if details.model_confirmed %}<p>Local model also selected this line.</p>{% endif %}<form method="post" action="/action">{{form('reopen' if item.state=='Resolved' else 'resolve',item.id)}}<button>{{'Reopen' if item.state=='Resolved' else 'Mark resolved'}}</button></form>
+<small>{{details.file}} · Line {{details.line}} · {{item.due or 'No agreed deadline'}}</small>
+<blockquote>{{item.body}}</blockquote>
+{% if details.decision %}
+<p>{{details.responsible or 'Owner uncertain'}} · {{details.decision|replace('_',' ')}}{% if details.meeting != 'none' %} · Meeting {{details.meeting}}{% endif %}</p>
+{% if details.prerequisite %}<p>Condition · {{details.prerequisite}}</p>{% endif %}
+{% if details.uncertainty %}<p>Check · {{details.uncertainty}}</p>{% endif %}
+{% if details.attachments %}<p>Files named in the message · {{ details.attachments|join(', ') }}</p>{% endif %}
+{% for h in details.history %}<details><summary>{{h.title}} · {{h.state}} · {{h.due}}</summary><blockquote>{{h.quote}}</blockquote></details>{% endfor %}
+{% endif %}
+{% set closed=item.state in ['Resolved','Cancelled','Fulfilled'] %}
+<form method="post" action="/action">{{form('reopen' if closed else 'resolve',item.id)}}<button>{{'Reopen' if closed else 'Mark resolved'}}</button></form>

@@ -1,3 +1,11 @@
+# 1.0.0-rc.4 · Resuming the original AI logic
+
+This release resumes the preliminary logic developed for Driftinel before the public editions. The first public releases emphasized a model-free demonstration. In a normal workspace, AI once again performs the interpretation. The model reads correspondence for promises, conditions and changes. It compares new evidence with tracked work, including commitments without a date, and preserves source quotes for review.
+
+Local inference is the default. You can select a compatible cloud model without changing the code or choose a limited manual mode. The synthetic demo remains model-free.
+
+**Upgrade** — Stop, back up and install dependencies in a fresh copy. Set AI_PROVIDER=off before starting an existing workspace to retain manual processing. Unsetting OLLAMA_MODEL now selects the default model. Test on a restored copy with INBOX and SEND_MAIL unset. New metadata uses the existing database. Keep the earlier installation and its matching backup for rollback. See [AI.md](AI.md).
+
 # 1.0.0-rc.3
 
 Added a Postmark walkthrough, assistant prompt, no-model explanation and acceptance test. Local preview remains the default. No new dependencies or database migration.

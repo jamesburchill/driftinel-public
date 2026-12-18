@@ -17,3 +17,7 @@ Use the [Postmark guide](POSTMARK-SETUP.md) for this separate trial in a fresh n
 Import “Sam will send the test estimate by YYYY-MM-DD.” Replace the date with tomorrow in your time zone. Expect a Due soon alert with the original line. A different line creates a new record. The same alert is suppressed on repeated checks.
 
 The unit tests mock outbound calls. A successful API response does not prove inbox delivery.
+
+## Verify resumed AI behaviour
+
+Use [AI.md](AI.md) to create a separate local workspace. Import “Once the permit arrives, I’ll take care of the roof repairs.” Expect a tracked condition without a fabricated deadline. Try “Would Thursday at noon work?” in a fresh workspace. Expect no confirmed meeting. Change the due date of a known report, then check that a sender merely saying they sent it does not count as proof. Repeat with a different model only if approved. Compare the decisions and evidence. Wording may vary. Record the provider, model and any discrepancy.

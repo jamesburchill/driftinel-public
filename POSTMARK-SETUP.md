@@ -14,6 +14,7 @@ Mail starts in local preview. No model, account, public endpoint or mail token i
 In a fresh terminal in the repository, replace the example addresses with your verified sender and one owner address. Use a new directory name if this one exists. Save the generated workspace key privately.
 
 ```sh
+export AI_PROVIDER=off
 export DATA_DIR="$HOME/.local/share/driftinel-mail-check"
 .venv/bin/python app.py init
 export MAIL_FROM='sender@example.com'
@@ -36,3 +37,5 @@ Check server token, sender verification, stream and account approval if rejected
 ## Disconnect
 
 Stop the process. Unset SEND_MAIL, POSTMARK_TOKEN, MAIL_FROM and MAIL_TO in the launching environment, remove any persisted injection and restart. Revoke an unused dedicated token at Postmark. Existing provider copies may remain.
+
+For an isolated mail test set AI_PROVIDER=off. To process new mail with inference, review [AI.md](AI.md) and restart the relevant processes with matching provider settings. A cloud model may receive imported content independently of SEND_MAIL.

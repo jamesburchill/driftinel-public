@@ -1,10 +1,12 @@
-"""Line-based commitment tracking with verbatim evidence."""
+"""Evidence-based commitment tracking with verbatim evidence."""
 
 import json, re, os
 from datetime import date, timedelta
-from workspace import queue, ref, record, now, ZONE, URL, check, suggest
+from workspace import queue, ref, record, now, ZONE, URL, check
 
-WATCH = {".txt"}
+from intelligence import mode
+
+WATCH = {".txt", ".json"}
 
 
 def today():
@@ -12,7 +14,9 @@ def today():
 
 
 def status(due):
-    days = (date.fromisoformat(due) - today()).days
+    if not due:
+        return "Open"
+    days = (date.fromisoformat(due[:10]) - today()).days
     return (
         "Overdue"
         if days < 0
@@ -43,21 +47,17 @@ def accept(text, quote, due):
 
 
 def add(c, b, name):
-    check(
-        name.lower().endswith(".txt") and len(b) < 100000,
-        "Choose a UTF-8 text file below 100 KB.",
-    )
+    check(len(b) < 100000, "Split the document.")
+    if mode() != "off":
+        from semantic import analyze
+
+        check(name.lower().endswith((".txt", ".json")), "Use text or message JSON.")
+        analyze(c, b, name, status)
+        tick(c)
+        return
+    check(name.lower().endswith(".txt"), "Offline rules use plain text.")
     text = b.decode()
-    suggestions = suggest(
-        "Return JSON with lines, an array of complete verbatim lines containing commitments with ISO dates. Never add a fact or alter a line.",
-        text,
-    ).get("lines", [])
     lines = text.splitlines()
-    selected = (
-        {q for q in suggestions if isinstance(q, str) and q in lines}
-        if isinstance(suggestions, list)
-        else set()
-    )
     found = 0
     for q in dict.fromkeys(lines):
         m = re.search(r"\b\d{4}-\d\d-\d\d\b", q)
@@ -84,7 +84,6 @@ def add(c, b, name):
                     dict(
                         file=name[:100],
                         line=text.splitlines().index(q) + 1,
-                        model_confirmed=q in selected,
                     )
                 ),
             ),
@@ -98,7 +97,9 @@ def add(c, b, name):
 
 
 def tick(c):
-    for r in c.execute("select * from items where state!='Resolved'"):
+    for r in c.execute(
+        "select * from items where state in ('Open','Due soon','Overdue')"
+    ):
         state = status(r["due"])
         c.execute("update items set state=? where id=?", (state, r["id"]))
         if state != "Open":

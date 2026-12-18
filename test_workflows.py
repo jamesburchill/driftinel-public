@@ -11,7 +11,7 @@ class Tests(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)
-        env = patch.dict(os.environ, {}, clear=True)
+        env = patch.dict(os.environ, {"AI_PROVIDER":"off"}, clear=True)
         env.start()
         self.addCleanup(env.stop)
         home = patch.object(w, "HOME", Path(t.name))
@@ -152,15 +152,11 @@ class Tests(unittest.TestCase):
     def test_overdue(self):
         self.assertEqual(p.status("2000-01-01"), "Overdue")
 
+    @patch.dict(os.environ,AI_PROVIDER="local")
     def test_no_invented_quotes(self):
-        with (
-            w.db() as c,
-            patch.object(
-                p, "suggest", return_value={"lines": ["Kim will call by 2030-12-01"]}
-            ),
-        ):
-            with self.assertRaises(ValueError):
-                p.add(c, b"Nothing promised", "notes.txt")
+        with w.db() as c, patch("semantic.suggest",return_value={"claims":[{"quote":"Kim will call by 2030-12-01"}]}):
+            with self.assertRaisesRegex(ValueError,"quote"):
+                p.add(c,b"Nothing promised","notes.txt")
 
     def test_state_transition(self):
         from datetime import date
