@@ -197,8 +197,11 @@ If ambiguous, hypothetical, unrelated or merely postponed, return empty strings.
                 if previous and (supplied or inline)
                 else "completion_claimed"
             )
+        # Keep an evidence-backed title if a provider leaves the summary empty.
+        if not claim["description"].strip():
+            claim["description"] = quote[:180]
         check(
-            claim["description"].strip() and len(claim["description"]) <= 1000,
+            len(claim["description"]) <= 1000,
             "Check the task description.",
         )
         due = claim["due"] or (row["due"] if row else "")

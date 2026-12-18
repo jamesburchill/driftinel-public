@@ -201,3 +201,7 @@ class Logic(unittest.TestCase):
             inline_delivery="I already sent it.",
         )
         self.assertEqual(r["state"], "Completion claimed")
+
+    def test_bare_evidence_can_title_the_record(self):
+        r = self.add("Leave the estimate with me.", description="")
+        self.assertEqual(r["title"], "Leave the estimate with me.")
